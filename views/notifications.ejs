@@ -1,0 +1,17 @@
+<%- include("partials/header", { pageTitle: "通知" }) %>
+<h1>通知</h1>
+<% if(notifications.length === 0) { %><p>通知はありません。</p><% } %>
+<% for(let i = 0; i < notifications.length; i++) { const n = notifications[i]; %>
+  <article class="card">
+    <div class="meta"><span class="status"><%= n.read ? "既読" : "未読" %></span><span><%= n.createdAt.toLocaleString("ja-JP", {timeZone:"Asia/Tokyo"}) %></span></div>
+    <h2><a href="/detail?id=<%= n.questionId %>"><%= n.question.title %></a></h2>
+    <p><%= n.message %></p>
+    <form class="inline-form" action="/notifications" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <input type="hidden" name="id" value="<%= n.id %>">
+      <input type="hidden" name="read" value="<%= !n.read %>">
+      <button class="secondary"><%= n.read ? "未読に戻す" : "既読にする" %></button>
+    </form>
+  </article>
+<% } %>
+<%- include("partials/footer") %>

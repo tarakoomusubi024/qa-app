@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= pageTitle %> | 質問掲示板</title>
+<link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">質問掲示板</a>
+  <nav>
+  <% if (viewer) { %>
+    <span><%= viewer.username %></span>
+    <a href="/notifications">通知 (<%= unread %>)</a>
+    <form class="inline-form" action="/logout" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="secondary" type="submit">ログアウト</button>
+    </form>
+  <% } else { %>
+    <a href="/register">新規登録</a>
+    <a class="button" href="/login">ログイン</a>
+  <% } %>
+  </nav>
+</header>
+<main>

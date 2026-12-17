@@ -1,0 +1,19 @@
+<%- include("partials/header", { pageTitle: "質問編集" }) %>
+<h1>質問編集</h1>
+<section class="card">
+  <form action="/update" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input type="hidden" name="id" value="<%= question.id %>">
+    <label>タイトル<input name="title" maxlength="200" value="<%= question.title %>" required></label>
+    <label>質問内容<textarea name="content" maxlength="10000" required><%= question.content %></textarea></label>
+    <label>カテゴリー
+      <select name="category">
+      <% for(const category of ["授業", "課外活動", "その他"]) { %>
+      <option value="<%= category %>" <% if(question.category === category) { %>selected<% } %>><%= category %></option>
+      <% } %>
+      </select>
+    </label>
+    <div class="actions"><a href="/detail?id=<%= question.id %>">戻る</a><button>更新する</button></div>
+  </form>
+</section>
+<%- include("partials/footer") %>

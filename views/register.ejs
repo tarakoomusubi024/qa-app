@@ -1,0 +1,12 @@
+<%- include("partials/header", { pageTitle: "新規登録" }) %>
+<section class="auth card">
+  <h1>新規登録</h1>
+  <form action="/register" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>ユーザー名<input name="username" maxlength="50" autocomplete="username" required></label>
+    <label>パスワード（15文字以上・72バイト以内）<input type="password" name="password" minlength="15" autocomplete="new-password" required></label>
+    <button type="submit">登録する</button>
+    <p><a href="/login">ログインはこちら</a></p>
+  </form>
+</section>
+<%- include("partials/footer") %>

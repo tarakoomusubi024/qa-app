@@ -1,0 +1,13 @@
+<%- include("partials/header", { pageTitle: "ログイン" }) %>
+<section class="auth card">
+  <h1>ログイン</h1>
+  <% if(typeof message !== "undefined") { %><p><%= message %></p><% } %>
+  <form action="/login" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>ユーザー名<input name="username" autocomplete="username" required></label>
+    <label>パスワード<input type="password" name="password" autocomplete="current-password" required></label>
+    <button type="submit">ログイン</button>
+    <p><a href="/register">新規登録はこちら</a></p>
+  </form>
+</section>
+<%- include("partials/footer") %>

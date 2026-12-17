@@ -1,0 +1,74 @@
+<%- include("partials/header", { pageTitle: "質問詳細" }) %>
+<a href="/">← 一覧に戻る</a>
+<h1>質問詳細</h1>
+<% const owner = viewer && question.userId === viewer.id; %>
+<article class="card">
+  <div class="meta"><span class="category"><%= question.category %></span><span class="status"><%= question.resolved ? "解決済み" : "未解決" %></span><span><%= question.author %></span><span><%= question.createdAt.toLocaleString("ja-JP", {timeZone:"Asia/Tokyo"}) %></span></div>
+  <h2><%= question.title %></h2>
+  <p class="content"><%= question.content %></p>
+  <% if(owner) { %>
+    <div class="actions">
+      <form class="inline-form" method="POST" action="/resolve">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="id" value="<%= question.id %>">
+        <input type="hidden" name="state" value="<%= !question.resolved %>">
+        <button class="secondary"><%= question.resolved ? "未解決に戻す" : "解決済みにする" %></button>
+      </form>
+      <a class="button secondary" href="/update?id=<%= question.id %>">編集する</a>
+      <form class="inline-form" method="POST" action="/delete" onsubmit="return confirm('質問と回答を削除しますか？')">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="id" value="<%= question.id %>">
+        <button type="submit">質問を削除</button>
+      </form>
+    </div>
+  <% } %>
+</article>
+
+<h2>回答一覧（<%= answers.length %>件）</h2>
+<% if(answers.length === 0) { %><p class="empty">まだ回答がありません。</p><% } %>
+<% for(let i = 0; i < answers.length; i++) { const answer = answers[i]; %>
+  <article class="card <%= question.bestAnswerId === answer.id ? 'best' : '' %>">
+    <% if (question.bestAnswerId === answer.id) { %><strong class="best-label">★ ベストアンサー</strong><% } %>
+    <div class="meta"><strong><%= answer.author %></strong><span><%= answer.createdAt.toLocaleString("ja-JP", {timeZone:"Asia/Tokyo"}) %></span></div>
+    <p class="content"><%= answer.content %></p>
+    <div class="actions">
+    <% if(viewer) { const liked = answer.likes.some(function(like) { return like.userId === viewer.id; }); %>
+      <form class="inline-form" method="POST" action="/like">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="answerId" value="<%= answer.id %>">
+        <input type="hidden" name="action" value="<%= liked ? 'remove' : 'add' %>">
+        <button class="<%= liked ? '' : 'secondary' %>"><%= liked ? "♥" : "♡" %> いいね <%= answer.likes.length %></button>
+      </form>
+    <% } else { %><span class="muted">いいね <%= answer.likes.length %></span><% } %>
+    <% if(owner) { %>
+      <form class="inline-form" method="POST" action="/best">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="id" value="<%= question.id %>">
+        <input type="hidden" name="answerId" value="<%= answer.id %>">
+        <button class="secondary"><%= question.bestAnswerId === answer.id ? "ベストアンサーを解除" : "ベストアンサーに選ぶ" %></button>
+      </form>
+    <% } %>
+    <% if(viewer && answer.userId === viewer.id) { %>
+      <form class="inline-form" method="POST" action="/deleteAnswer" onsubmit="return confirm('この回答を削除しますか？')">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="id" value="<%= answer.id %>">
+        <button>回答を削除</button>
+      </form>
+    <% } %>
+    </div>
+  </article>
+<% } %>
+
+<% if(viewer) { %>
+<section class="card">
+  <h2>回答を投稿する</h2>
+  <form action="/answer" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input type="hidden" name="questionId" value="<%= question.id %>">
+    <label>回答者名<input value="<%= viewer.username %>" readonly></label>
+    <label>回答内容<textarea name="content" maxlength="10000" required></textarea></label>
+    <button type="submit">回答する</button>
+  </form>
+</section>
+<% } else { %><p>回答するには<a href="/login">ログイン</a>してください。</p><% } %>
+<%- include("partials/footer") %>

@@ -1,0 +1,64 @@
+<%- include("partials/header", { pageTitle: "質問一覧" }) %>
+<h1>質問一覧</h1>
+<% if (viewer) { %>
+<section class="card">
+  <h2>質問を投稿する</h2>
+  <form method="POST" action="/create">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>タイトル<input type="text" name="title" maxlength="200" required></label>
+    <label>投稿者名<input value="<%= viewer.username %>" readonly></label>
+    <label>カテゴリー
+      <select name="category" required>
+        <option value="授業">授業</option>
+        <option value="課外活動">課外活動</option>
+        <option value="その他">その他</option>
+      </select>
+    </label>
+    <label>質問内容<textarea name="content" maxlength="10000" required></textarea></label>
+    <button type="submit">質問を投稿する</button>
+  </form>
+</section>
+<% } else { %>
+<p>質問や回答を投稿するには<a href="/login">ログイン</a>してください。</p>
+<% } %>
+<section class="card">
+  <h2>質問検索</h2>
+  <form method="POST" action="/search">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>キーワード<input type="text" name="keyword" maxlength="200" value="<%= filters.keyword %>" placeholder="タイトル・質問内容"></label>
+    <div class="filters">
+      <label>カテゴリー
+        <select name="category">
+          <% for (const category of ["all", "授業", "課外活動", "その他"]) { %>
+          <option value="<%= category %>" <% if(filters.category === category) { %>selected<% } %>><%= category === "all" ? "すべて" : category %></option>
+          <% } %>
+        </select>
+      </label>
+      <label>状態
+        <select name="state">
+          <option value="all" <% if(filters.state === "all") { %>selected<% } %>>すべて</option>
+          <option value="open" <% if(filters.state === "open") { %>selected<% } %>>未解決</option>
+          <option value="resolved" <% if(filters.state === "resolved") { %>selected<% } %>>解決済み</option>
+        </select>
+      </label>
+      <label>並べ替え
+        <select name="sort">
+          <option value="new" <% if(filters.sort === "new") { %>selected<% } %>>新着順</option>
+          <option value="answers" <% if(filters.sort === "answers") { %>selected<% } %>>回答件数順</option>
+        </select>
+      </label>
+    </div>
+    <div class="actions"><a href="/">検索を解除</a><button>検索する</button></div>
+  </form>
+</section>
+<h2>質問一覧（<%= questions.length %>件）</h2>
+<% if(questions.length === 0) { %><p class="empty">該当する質問がありません。</p><% } %>
+<% for(let i = 0; i < questions.length; i++) { const q = questions[i]; %>
+  <article class="card">
+    <div class="meta"><span class="category"><%= q.category %></span><span class="status"><%= q.resolved ? "解決済み" : "未解決" %></span><span><%= q.author %></span><span><%= q.createdAt.toLocaleString("ja-JP", {timeZone:"Asia/Tokyo"}) %></span></div>
+    <h2><a href="/detail?id=<%= q.id %>"><%= q.title %></a></h2>
+    <p class="content preview"><%= q.content %></p>
+    <div class="actions"><span class="muted">回答 <%= q._count.answers %>件</span><a href="/detail?id=<%= q.id %>">詳細を見る →</a></div>
+  </article>
+<% } %>
+<%- include("partials/footer") %>

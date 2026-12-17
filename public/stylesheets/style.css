@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #f4f4f4; line-height: 1.6; }
+header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:16px max(20px, calc((100% - 900px)/2)); background:#fff; border-bottom:1px solid #ddd; }
+.brand { font-size:20px; font-weight:700; text-decoration:none; white-space:nowrap; }
+nav, .actions, .meta { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+nav { font-size:14px; }
+main { max-width:940px; margin:0 auto; padding:28px 20px 60px; }
+h1 { font-size:28px; margin:12px 0 22px; }
+h2 { font-size:19px; margin:0 0 14px; }
+a { color:#222; text-underline-offset:3px; }
+.card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:20px; margin-bottom:16px; overflow-wrap:anywhere; }
+.meta { color:#606060; font-size:13px; margin-bottom:10px; }
+.category,.status { border-radius:4px; background:#eee; padding:3px 8px; color:#333; }
+.status { border:1px solid #ccc; background:#fff; }
+.content { white-space:pre-wrap; padding:15px 0; margin:12px 0; border-top:1px solid #eee; }
+.preview { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+label { display:block; margin:0 0 13px; font-size:14px; font-weight:500; }
+input, textarea, select { display:block; width:100%; padding:11px; margin-top:5px; background:#fff; color:#222; border:1px solid #bbb; border-radius:5px; font:inherit; }
+input[readonly] { background:#f3f3f3; color:#555; }
+textarea { min-height:110px; resize:vertical; }
+button,.button { background:#222; color:#fff; border:1px solid #222; padding:9px 14px; border-radius:5px; font:inherit; font-size:14px; cursor:pointer; text-decoration:none; display:inline-block; }
+button:hover,.button:hover { opacity:.82; }
+.secondary { color:#222; background:#fff; border:1px solid #aaa; }
+.inline-form { display:inline; padding:0; margin:0; border:none; }
+.actions { justify-content:flex-end; }
+.muted,.empty { color:#666; font-size:14px; }
+.filters { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.auth { max-width:460px; margin:30px auto; }
+.best { border:2px solid #222; }
+.best-label { display:block; margin-bottom:10px; }
+@media(max-width:600px) { .filters { grid-template-columns:1fr; } main { padding:20px 12px; } header { padding:12px; } .card { padding:15px; } }
